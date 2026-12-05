@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Strings</title>
+    <meta name="description" content="A harp you play just by moving across it.">
+    <meta name="theme-color" content="#120b07">
+    <meta property="og:title" content="Strings">
+    <meta property="og:description" content="A harp you play just by moving across it.">
+    <meta property="og:image" content="https://strings.beniamindan.com/card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="src/main.js"></script>
+</head>
+<body>
+    <canvas id="harp" aria-label="A harp. Move across the strings to play, or use the keys A to L."></canvas>
+
+    <a class="home" href="https://beniamindan.com/playground">More fun at beniamindan.com</a>
+    <button type="button" id="sound" class="sound" aria-pressed="true" hidden>Sound on</button>
+
+    <div id="welcome" class="welcome">
+        <div class="card">
+            <h1>Strings</h1>
+            <p>Move across the strings to play. Every note fits with every other, so nothing sounds wrong.</p>
+            <button type="button" class="start">Start playing</button>
+            <p class="small">Sound on. On a keyboard, A to L play too.</p>
+        </div>
+    </div>
+
+    <nav id="moods" class="moods" aria-label="Mood"></nav>
+</body>
+</html>

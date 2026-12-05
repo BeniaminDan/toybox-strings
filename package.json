@@ -1,0 +1,10 @@
+{
+  "name": "strings",
+  "private": true,
+  "description": "A harp you play just by moving across it.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve public",
+    "test": "node --test"
+  }
+}
