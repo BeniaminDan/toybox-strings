@@ -3,6 +3,9 @@ import { createStrings, crossed, pluck, settle, stringCount } from "./harp.js";
 import { MOODS, notes } from "./moods.js";
 import { createSound } from "./sound.js";
 
+// Inside another page the link back home is already around it.
+if (window.top !== window.self) document.documentElement.classList.add("framed");
+
 const KEYS = ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'"];
 const TAP_DISTANCE = 14; // px
 const DEMO_EVERY = 0.7;

@@ -63,6 +63,10 @@ button:focus-visible,
     left: max(16px, env(safe-area-inset-left));
 }
 
+.framed .home {
+    display: none;
+}
+
 .home:hover {
     text-decoration: underline;
 }
