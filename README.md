@@ -19,7 +19,7 @@ A harp you play just by moving across it.
 - **Tap a string** to pluck just that one.
 - **Bright, Dreamy or Night** changes the notes and the colours.
 
-On a keyboard: <kbd>A</kbd> to <kbd>L</kbd> play the strings from left to right.
+On a keyboard: <kbd>A</kbd> to <kbd>L</kbd> play the strings from left to right, <kbd>1</kbd>–<kbd>3</kbd> pick a mood and <kbd>M</kbd> turns the sound on or off.
 
 ## How it works
 
@@ -27,9 +27,10 @@ Each string wobbles like a spring when you cross it, and the browser plays the n
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org). No build step, no dependencies.
+You need [Node.js](https://nodejs.org). No build step. The only dependency is the shared toolbar, [toybox-kit](https://github.com/BeniaminDan/toybox-kit).
 
 ```sh
+npm install # once, copies the toolbar into public/vendor/
 npm start   # serves public/ at http://localhost:3000
 npm test
 ```
