@@ -1,10 +1,8 @@
+import { createToybar } from "../vendor/toybar/index.js";
 import { draw, keepFreshRipples } from "./draw.js";
 import { createStrings, crossed, pluck, settle, stringCount } from "./harp.js";
 import { MOODS, notes } from "./moods.js";
 import { createSound } from "./sound.js";
-
-// Inside another page the link back home is already around it.
-if (window.top !== window.self) document.documentElement.classList.add("framed");
 
 const KEYS = ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";", "'"];
 const TAP_DISTANCE = 14; // px
@@ -13,8 +11,6 @@ const DEMO_EVERY = 0.7;
 const canvas = document.getElementById("harp");
 const ctx = canvas.getContext("2d");
 const welcome = document.getElementById("welcome");
-const soundButton = document.getElementById("sound");
-const moodButtons = document.getElementById("moods");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sound = createSound();
 
@@ -90,41 +86,39 @@ function begin() {
     if (!welcome.hidden) {
         welcome.hidden = true;
         sound.start().catch(() => {});
-        showSound();
     }
 }
 welcome.addEventListener("click", begin);
 
-function showSound() {
-    soundButton.hidden = false;
-    soundButton.setAttribute("aria-pressed", String(!sound.muted));
-    soundButton.textContent = sound.muted ? "Sound off" : "Sound on";
-}
-soundButton.addEventListener("click", () => {
-    sound.muted = !sound.muted;
-    showSound();
+// No full screen button: its F key would steal the F string.
+const bar = createToybar(document.body, {
+    name: "Strings",
+    help: ["Move across the strings to play, or slide a finger.", "Tap a string to pluck just that one.", "A to L play the strings from left to right."],
+    url: "https://strings.beniamindan.com/",
+    backdrop: canvas,
+    remember: true,
+    readAddress: true,
+    soundOn: true,
+    system: ["home", "sound", "help", "share"],
+    items: [
+        {
+            type: "choice",
+            id: "mood",
+            label: "Mood",
+            value: "bright",
+            options: Object.entries(MOODS).map(([value, m]) => ({ value, label: m.label })),
+        },
+    ],
 });
 
 function chooseMood(next) {
     mood = next;
     tones = notes(mood, strings.length);
-    document.documentElement.style.setProperty("--frame", MOODS[mood].colours.frame);
-    for (const button of moodButtons.querySelectorAll("[data-mood]")) {
-        button.setAttribute("aria-pressed", String(button.dataset.mood === mood));
-    }
 }
 
-for (const [id, m] of Object.entries(MOODS)) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.mood = id;
-    button.textContent = m.label;
-    moodButtons.append(button);
-}
-moodButtons.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-mood]");
-    if (button) chooseMood(button.dataset.mood);
-});
+bar.on("mood", chooseMood);
+bar.on("sound", (on) => (sound.muted = !on));
+sound.muted = !bar.get("sound");
 
 let last = performance.now();
 function frame(now) {
@@ -148,5 +142,5 @@ function frame(now) {
 
 addEventListener("resize", fit);
 fit();
-chooseMood(mood);
+chooseMood(bar.get("mood"));
 requestAnimationFrame(frame);
